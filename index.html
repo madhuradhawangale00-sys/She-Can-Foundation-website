@@ -14,8 +14,8 @@
         }
 
         :root {
-            --primary-color: #701a75; /* Deep Purple/Magenta representing empowerment */
-            --secondary-color: #fdf4ff; /* Soft petal pink background */
+            --primary-color: #701a75; 
+            --secondary-color: #fdf4ff; 
             --text-dark: #2e1065;
             --text-light: #6b21a8;
             --accent: #f472b6;
@@ -29,7 +29,8 @@
         body {
             background-color: var(--secondary-color);
             color: var(--text-dark);
-            line-line-height: 1.6;
+            line-height: 1.6;
+            position: relative;
         }
 
         /* --- Navigation --- */
@@ -93,7 +94,7 @@
             color: #4c1d95;
         }
 
-        /* --- The Required Button --- */
+        /* --- Buttons --- */
         .btn-volunteer {
             display: inline-block;
             background-color: var(--primary-color);
@@ -104,6 +105,9 @@
             border-radius: 30px;
             box-shadow: 0 4px 15px rgba(112, 26, 117, 0.3);
             transition: transform 0.3s, background-color 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
         }
 
         .btn-volunteer:hover {
@@ -111,7 +115,7 @@
             transform: translateY(-3px);
         }
 
-        /* --- The Required Image --- */
+        /* --- Image Section --- */
         .hero-image {
             flex: 1;
             display: flex;
@@ -159,6 +163,111 @@
             color: #374151;
         }
 
+        /* --- INTERACTIVE MODAL (POPUP FORM) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 2000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            transform: translateY(-50px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: translateY(0);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .modal-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* --- INTERACTIVE BACK-TO-TOP BUTTON --- */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: -60px; /* Hidden offscreen by default */
+            background-color: var(--accent);
+            color: var(--white);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: right 0.3s ease, background-color 0.3s;
+            z-index: 999;
+        }
+
+        #scrollTopBtn.show {
+            right: 30px; /* Slides smoothly into view */
+        }
+
+        #scrollTopBtn:hover {
+            background-color: var(--primary-color);
+        }
+
         /* --- Footer --- */
         footer {
             background-color: var(--primary-color);
@@ -168,12 +277,7 @@
             margin-top: auto;
         }
 
-        footer p {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        /* --- Responsive Design (Bonus Feature) --- */
+        /* --- Responsive Design --- */
         @media (max-width: 768px) {
             #home {
                 flex-direction: column;
@@ -198,30 +302,26 @@
 </head>
 <body>
 
-    <!-- Header Navigation -->
     <header>
         <a href="#home" class="logo">🌱 She Can Foundation</a>
         <nav>
             <a href="#home">Home</a>
             <a href="#about">About Us</a>
-            <a href="#about" class="btn-volunteer" style="padding: 5px 15px; font-size: 0.9rem; box-shadow: none;">Join Us</a>
+            <button class="btn-volunteer open-modal-btn" style="padding: 5px 15px; font-size: 0.9rem; box-shadow: none;">Join Us</button>
         </nav>
     </header>
 
-    <!-- Home / Hero Section -->
     <section id="home">
         <div class="hero-content">
             <h1>Empowering Women to Lead, Learn, and Thrive</h1>
             <p>She Can Foundation is dedicated to creating safe spaces for growth, education, and professional development. We believe in building confidence through community and opportunity without boundaries.</p>
-            <a href="#about" class="btn-volunteer">Volunteer / Join Us</a>
+            <button class="btn-volunteer open-modal-btn">Volunteer / Join Us</button>
         </div>
         <div class="hero-image">
-            <!-- Using a beautiful, placeholder illustration from Unsplash -->
             <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=600&h=450" alt="Empowered women working together">
         </div>
     </section>
 
-    <!-- About Section -->
     <section id="about">
         <h2 class="section-title">About Our Foundation</h2>
         <p class="about-text">
@@ -229,10 +329,129 @@
         </p>
     </section>
 
-    <!-- Footer Section -->
+    <div class="modal-overlay" id="volunteerModal">
+        <div class="modal-box">
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+            <div id="modalFormContent">
+                <h3>Join Us as a Volunteer!</h3>
+                <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">Fill in your details below and our team will get in touch with you shortly.</p>
+                
+                <form id="joinForm">
+                    <div class="form-group">
+                        <label for="userName">Full Name</label>
+                        <input type="text" id="userName" required placeholder="Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email Address</label>
+                        <input type="email" id="userEmail" required placeholder="jane@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="userMessage">Why do you want to join?</label>
+                        <textarea id="userMessage" rows="3" placeholder="Tell us a little bit about yourself..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-volunteer" style="width: 100%; border-radius: 6px;">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <button id="scrollTopBtn" title="Go to top">↑</button>
+
     <footer>
         <p>&copy; 2026 She Can Foundation. Built with care for the Web Development Internship.</p>
     </footer>
 
+    <script>
+        // --- 1. Modal / Popup Form Functionality ---
+        const modal = document.getElementById('volunteerModal');
+        const openModalButtons = document.querySelectorAll('.open-modal-btn');
+        const closeModalButton = document.getElementById('closeModalBtn');
+        const joinForm = document.getElementById('joinForm');
+        const modalFormContent = document.getElementById('modalFormContent');
+
+        // Open Modal when clicking "Join Us" or "Volunteer"
+        openModalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                modal.classList.add('active');
+            });
+        });
+
+        // Close Modal when clicking the "X"
+        closeModalButton.addEventListener('click', closeModal);
+
+        // Close Modal when clicking anywhere outside the white box
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+            // Reset form window layout after a delay so users don't see it happen instantly
+            setTimeout(() => {
+                modalFormContent.innerHTML = `
+                    <h3>Join Us as a Volunteer!</h3>
+                    <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">Fill in your details below and our team will get in touch with you shortly.</p>
+                    <form id="joinForm">
+                        <div class="form-group">
+                            <label for="userName">Full Name</label>
+                            <input type="text" id="userName" required placeholder="Jane Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Email Address</label>
+                            <input type="email" id="userEmail" required placeholder="jane@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="userMessage">Why do you want to join?</label>
+                            <textarea id="userMessage" rows="3" placeholder="Tell us a little bit about yourself..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-volunteer" style="width: 100%; border-radius: 6px;">Submit Application</button>
+                    </form>
+                `;
+                // Reattach listener to the newly generated form elements
+                document.getElementById('joinForm').addEventListener('submit', handleFormSubmit);
+            }, 300);
+        }
+
+        // --- 2. Form Submission Handling (Success Message State) ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value;
+            
+            // Render a personalized, warm success state inside the window
+            modalFormContent.innerHTML = `
+                <div style="text-align: center; padding: 20px 0;">
+                    <span style="font-size: 3rem;">✨</span>
+                    <h3 style="color: var(--primary-color); margin-top: 10px;">Thank you, ${name}!</h3>
+                    <p style="color: #4b5563; margin-top: 10px;">Your application has been received. We are so excited to have you learn and grow with us!</p>
+                    <button class="btn-volunteer" onclick="closeModal()" style="margin-top: 20px; padding: 8px 20px; font-size: 0.9rem;">Close</button>
+                </div>
+            `;
+        }
+        
+        joinForm.addEventListener('submit', handleFormSubmit);
+
+
+        // --- 3. Scroll to Top Floating Action Button ---
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            // Show the button if scrolled down past 300px, otherwise hide it
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        // Click event to scroll back to the absolute top smoothly
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
 </body>
 </html>
